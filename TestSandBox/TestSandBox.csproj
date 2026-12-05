@@ -4,9 +4,9 @@
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <Version>0.5.6.13</Version>
-    <AssemblyVersion>0.5.6.13</AssemblyVersion>
-    <FileVersion>0.5.6.13</FileVersion>
+    <Version>0.5.6.14</Version>
+    <AssemblyVersion>0.5.6.14</AssemblyVersion>
+    <FileVersion>0.5.6.14</FileVersion>
     <Copyright>Copyright (c) 2020 - 2026 Sergiy Tolkachov aka metatypeman</Copyright>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
