@@ -1,4 +1,5 @@
 ﻿using SymOntoClay.Common.SerializationToImage.Attributes;
+using System;
 using System.Threading;
 
 namespace SymOntoClay.Common.Cancellation
@@ -27,15 +28,22 @@ namespace SymOntoClay.Common.Cancellation
         /// <inheritdoc/>
         public void Cancel()
         {
-            _cancellationTokenSource.Cancel();
+            try
+            {
+                _cancellationTokenSource.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+                // Do nothing.
+            }
         }
 
         /// <inheritdoc/>
         protected override void OnDisposing()
         {
-            _cancellationTokenSource.Dispose();
-
             base.OnDisposing();
+
+            _cancellationTokenSource.Dispose();
         }
     }
 }

@@ -24,9 +24,8 @@ using Newtonsoft.Json;
 using NLog;
 using SymOntoClay.CLI.Helpers;
 using SymOntoClay.Common;
+using SymOntoClay.Common.Cancellation;
 using SymOntoClay.Common.DebugHelpers;
-using System.IO;
-using System.Reflection;
 using System.Text;
 
 namespace TestSandBox
@@ -43,7 +42,8 @@ namespace TestSandBox
             _logger.Info($"namedCommandLineArgumentsRawDict = {JsonConvert.SerializeObject(args, Formatting.Indented)}");
 #endif
 
-            TstThreadTaskHandler();
+            TstDoubleCancellationTokenSource();
+            //TstThreadTaskHandler();
             //TstCustomThreadPoolHandler();
             //TstNLogInAppConfig();
             //TstConsoleWrapper();
@@ -52,6 +52,23 @@ namespace TestSandBox
             //TstCommandLineParser();
             //TstCommandLineParserRealAppHandler();
             //TstPrintExisting();
+        }
+
+        private static void TstDoubleCancellationTokenSource()
+        {
+            _logger.Info("Begin");
+
+            var cancellationTokenSource = new CancellationTokenSource();
+
+            var cancellationTokenSourceContext = new CancellationTokenSourceContext(cancellationTokenSource);
+
+            cancellationTokenSource.Dispose();
+            cancellationTokenSource.Dispose();
+
+            cancellationTokenSourceContext.Cancel();
+            cancellationTokenSourceContext.Dispose();
+
+            _logger.Info("End");
         }
 
         private static void TstThreadTaskHandler()
