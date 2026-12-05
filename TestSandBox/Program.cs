@@ -61,6 +61,7 @@ namespace TestSandBox
             var cancellationTokenSource = new CancellationTokenSource();
 
             var cancellationTokenSourceContext = new CancellationTokenSourceContext(cancellationTokenSource);
+            //var cancellationTokenSourceContext = new CancellationTokenSourceContext(null);
 
             cancellationTokenSource.Dispose();
             cancellationTokenSource.Dispose();

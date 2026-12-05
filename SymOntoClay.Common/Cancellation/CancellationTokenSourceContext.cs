@@ -13,6 +13,11 @@ namespace SymOntoClay.Common.Cancellation
 
         public CancellationTokenSourceContext(CancellationTokenSource cancellationTokenSource)
         {
+            if(cancellationTokenSource == null)
+            {
+                throw new ArgumentNullException(nameof(cancellationTokenSource));
+            }
+            
             _cancellationTokenSource = cancellationTokenSource;
         }
 
